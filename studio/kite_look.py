@@ -1,0 +1,17 @@
+# Dresses the kite that is open in Blender with real thin paper and sunlight from behind, and takes a picture. Run after kite.py
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from common import *
+sc = bpy.context.scene; ART = STUDIO + '/kite-art/'
+def view():
+    for w in bpy.context.window_manager.windows:
+        for a in w.screen.areas:
+            if a.type == 'VIEW_3D':
+                s = a.spaces.active; s.shading.type = 'MATERIAL' if bpy.data.images else 'SOLID'; r = s.region_3d; r.view_perspective = 'PERSP'; r.view_location = (0, 0, -.05); r.view_distance = 3.6; r.view_rotation = Vector((-.32, 1, -.12)).to_track_quat('-Z', 'Y')
+sail, sticks, cotton = (bpy.data.objects[n] for n in ('paper', 'sticks', 'cotton'))
+m = mat('tissue', '#ffffff', .5); nt = m.node_tree; L = nt.links; nd = nt.nodes; out = nd['Material Output']; nd.remove(nd['Principled BSDF']); I = lambda p, cs: (t := nd.new('ShaderNodeTexImage'), setattr(t, 'image', bpy.data.images.load(p, check_existing=True)), setattr(t.image.colorspace_settings, 'name', cs))[0]
+art = I(ART + 'jamun-black-salt.png', 'sRGB'); nor = I(ART + 'normal.png', 'Non-Color'); mk = I(ART + 'marks.png', 'Non-Color'); sw = nd.new('ShaderNodeSeparateColor'); L.new(nor.outputs[0], sw.inputs[0]); vm = nd.new('ShaderNodeCombineColor'); inv = nd.new('ShaderNodeInvert'); L.new(sw.outputs[2], inv.inputs['Color']); L.new(sw.outputs[0], vm.inputs[0]); L.new(inv.outputs[0], vm.inputs[1]); L.new(sw.outputs[1], vm.inputs[2]); nn = nd.new('ShaderNodeNormalMap'); nn.space = 'OBJECT'; L.new(vm.outputs[0], nn.inputs['Color'])
+df, tr, gl, mx, ad = nd.new('ShaderNodeBsdfDiffuse'), nd.new('ShaderNodeBsdfTranslucent'), nd.new('ShaderNodeBsdfGlossy'), nd.new('ShaderNodeMixShader'), nd.new('ShaderNodeMixShader'); gl.inputs['Roughness'].default_value = .32; mx.inputs[0].default_value = .62; ad.inputs[0].default_value = .05; [L.new(art.outputs[0], q.inputs['Color']) for q in (df, tr)]; [L.new(nn.outputs[0], q.inputs['Normal']) for q in (df, tr, gl)]; L.new(df.outputs[0], mx.inputs[1]); L.new(tr.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], ad.inputs[1]); L.new(gl.outputs[0], ad.inputs[2]); L.new(ad.outputs[0], out.inputs[0]); sail.data.materials.append(m)
+bm = mat('bamboo', '#D9A860', .45); at = bm.node_tree.nodes.new('ShaderNodeVertexColor'); at.layer_name = 'Color'; bm.node_tree.links.new(at.outputs[0], bm.node_tree.nodes['Principled BSDF'].inputs['Base Color']); sticks.data.materials.append(bm); cotton.data.materials.append(mat('cotton', '#FFF9EE', .8))
+def line(pts, r): c = bpy.data.curves.new('line', 'CURVE'); c.dimensions = '3D'; c.bevel_depth = r; q = c.splines.new('POLY'); q.points.add(len(pts) - 1); [setattr(q.points[i], 'co', (*p, 1)) for i, p in enumerate(pts)]; z = bpy.data.objects.new('line', c); sc.collection.objects.link(z); c.materials.append(bpy.data.materials['cotton'])
+L2 = None; line([(0, .0, .565), (0, -.55, .2), (0, .0, -.22)], .003); line([(0, -.55, .2), (.5, -2.6, -2.2)], .003)
+world(srgb('#8CBDEE'), .8); area((-3, -5, 4), (0, 0, 0), 3, 260, (1, .95, .86)); su = bpy.data.lights.new('sun', 'SUN'); su.energy = 3.6; su.angle = .02; su.color = (1, .93, .8); so = bpy.data.objects.new('sun', su); sc.collection.objects.link(so); so.rotation_euler = (Vector((0, 0, 0)) - Vector((-.6, .75, .75))).to_track_quat('-Z', 'Y').to_euler()
+camera((-.9, -4.6, -.75), (0, 0, -.1), 62); gpu(sc, 96, 1100, 1100); view(); bpy.ops.wm.save_as_mainfile(filepath=STUDIO + '/kite.blend', copy=True); shot(STUDIO + '/check/kite2.png')

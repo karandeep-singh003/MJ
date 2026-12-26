@@ -1,0 +1,10 @@
+# comes back with npm install and npm run build
+node_modules/
+dist/
+# comes back with npm run town (about 200 MB of baked light)
+studio/town/
+studio/queue/
+studio/__pycache__/
+# Blender's automatic older copies
+*.blend1
+.DS_Store

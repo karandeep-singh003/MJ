@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MJ: the four o'clock can</title>
+<link rel="preload" as="image" href="/kites/loader.webp">
+<meta name="description" content="MJ is a fizzy caffeinated beverage in six flavours. Low sugar, 70 mg of caffeine in every 250 ml can. Demo website with sample details.">
+<meta name="theme-color" content="#1E88E5">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="MJ: the four o'clock can"><meta property="og:image" content="/og.jpg">
+<link rel="preload" href="/fonts/mj-block.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body class="loading">
+<a class="skip" href="#hour">Skip to content</a>
+<div id="loader" role="status" aria-label="Loading"><svg id="ltrace" aria-hidden="true"><path pathLength="100"/></svg><img id="lkite" src="/kites/loader.webp" alt=""><p><b id="lnum">0</b><span>metres of thread let out</span></p></div>
+
+<header id="top"><a class="logo" href="#hero" aria-label="MJ, back to the start"></a><p class="clock" aria-hidden="true"><i></i><span id="clock">4:00 pm</span></p><nav><button id="sound" type="button" aria-pressed="false">Sound off</button><button id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button></nav></header>
+<div id="menu" hidden><div class="in"><ul><li><a href="#flavours">Flavours</a></li><li><a href="#sugar">What is in it</a></li><li><a href="#label">The label</a></li><li><a href="#faq">Questions</a></li><li><a href="#roof">Newsletter</a></li></ul><p>Write to us<br><a href="mailto:hello@mj.example">hello@mj.example</a></p></div></div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<main>
+<section id="hero" style="--sky: #1E88E5">
+  <h1 class="vh">MJ, the four o'clock can</h1>
+  <div class="town" aria-hidden="true"><picture class="far"></picture><picture class="sign"></picture><picture class="mid"></picture><picture class="near"></picture></div>
+  <div class="wall"><p class="lead">A fizzy caffeinated beverage in six flavours. Low sugar, and 70&nbsp;mg of caffeine in every can.</p><p class="law"><i class="veg" role="img" aria-label="Vegetarian"></i>High caffeine. Not recommended for children, pregnant or lactating women, or persons sensitive to caffeine.</p><a class="go" href="#hour">Scroll down. It gets dark by the end.</a></div>
+</section>
+
+<section id="hour" style="--sky: #FFF9EC">
+  <p class="say" data-fit>Lunch is over. The sun is still on the roof. Someone has brought kites. Someone else has brought a cold box. MJ is for that hour.</p>
+</section>
+
+<section id="flavours" style="--sky: #1E88E5"><div class="pin">
+  <div class="tint" aria-hidden="true"></div>
+  <div class="row"><h2 data-fit="hug">Six flavours, six kites.</h2><p>Every flavour flies its own kite, so you can tell them apart from three roofs away.</p></div>
+  <div class="names" aria-hidden="true"></div>
+  <div class="card" aria-live="polite"><h3 class="vh"></h3><p class="note" data-fit></p></div>
+  <dl class="facts"></dl>
+  <div class="pick" role="group" aria-label="Choose a flavour"></div>
+</div></section>
+
+<section id="sugar" style="--sky: #FFC02E"><div class="pin">
+  <div class="shelf" aria-hidden="true"></div>
+  <div class="text"><h2 data-fit="hug">All the sugar, drawn to scale.</h2><p class="say2">One cube and a half. That is the 6 g in a full can, or 2.4 g per 100 ml.</p></div>
+  <p class="big six" aria-hidden="true"><b>6</b><i>g</i><span>in a full can</span></p>
+  <div class="text onshelf"><p class="small">In India a drink may say “low sugar” at 2.5 g per 100 ml or less. The rest of the sweetness comes from steviol glycosides.</p></div>
+</div></section>
+
+<section id="caffeine" style="--sky: #F2622E"><div class="pin">
+  <div class="bands" aria-hidden="true"></div>
+  <div class="scale" aria-hidden="true"></div>
+  <div class="text"><h2 data-fit>How high does it fly?</h2><p class="num"><b id="mg">0</b><span>mg of caffeine per&nbsp;litre</span></p><p>Indian rules keep a caffeinated beverage between 145 and 300 mg per litre. MJ stops at 280. That makes 70 mg in the can. A cup of instant coffee has 50 to 65 mg.</p></div>
+</div></section>
+
+<section id="swap" style="--sky: #7A1B63"><div class="pin">
+  <h2>What we cut.</h2><p class="shout" aria-hidden="true">Bo kaata!</p>
+  <ol>
+    <li><h3 data-fit>Aspartame out, stevia leaf in</h3><p>Past the 6 g of sugar, the sweetness comes from the stevia leaf. It is still a sweetener, so the can says so.</p></li>
+    <li><h3 data-fit>Lab caffeine out, tea leaves in</h3><p>Our caffeine is taken out of tea leaves. The whole country already knows what those can do at four o'clock.</p></li>
+    <li><h3 data-fit>Synthetic dyes out, turmeric and beetroot in</h3><p>Carrot and grape skin help too. The colour in each flavour is named on its can.</p></li>
+  </ol>
+  <p class="aside">“Bo kaata!” is what you shout when you cut someone's kite.</p>
+</div></section>
+
+<section id="two" style="--sky: #2B1766">
+  <div class="text"><h2 data-fit>Two is plenty.</h2><p class="big five" aria-hidden="true"><b>500</b><i>ml</i></p><p class="say2">250 ml and 250 ml make 500 ml. That is the most caffeinated beverage you should drink in a day, and it is printed on every can. The third one can wait for tomorrow.</p></div>
+  <div class="third" aria-hidden="true"><svg viewBox="0 0 56 131.2"><path d="M1.7 0H54.3V2.7H53V7.8Q56 14.5 56 21.5V119.5Q55.6 122.5 52.3 128 51.8 131.2 50.8 131.2H5.2Q4.2 131.2 3.7 128 .4 122.5 0 119.5V21.5Q0 14.5 3 7.8V2.7H1.7Z"/></svg><span>Tomorrow</span></div>
+</section>
+
+<section id="label" style="--sky: #F3E8FF">
+  <div class="turn" aria-hidden="true"><span>Drag to turn the can</span></div>
+  <div class="sheet"><h2 data-fit="hug">Read the label.</h2><div class="pick small" role="group" aria-label="Choose a can"></div>
+    <div class="cols"><div><table><caption>Nutritional information, approximate. One serving per can (250 ml).</caption><thead><tr><th scope="col">Per</th><th scope="col">100 ml</th><th scope="col">Can</th><th scope="col">% RDA</th></tr></thead><tbody></tbody></table>
+    <p class="fine">% RDA per serve on a 2000 kcal diet with 50 g added sugar and 2000 mg sodium, for an average adult per day.</p></div>
+    <div><h3>Ingredients</h3><p id="ing"></p><div class="boxes"></div></div></div>
+    <dl class="decl"></dl>
+  </div>
+</section>
+
+<section id="faq" style="--sky: #1D1150"><h2 data-fit>Questions from the next roof.</h2><div class="qs"></div></section>
+
+<section id="roof" style="--sky: #150E38">
+  <h2 class="vh">See you at four</h2>
+  <div class="town" aria-hidden="true"><picture class="far"></picture><picture class="sign"></picture><picture class="mid"></picture><picture class="near"></picture></div>
+  <form id="join" novalidate><p class="lead">Leave your email and we will write when a new flavour goes up. About once a month.</p>
+    <label class="vh" for="email">Email</label><div class="field"><input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" aria-describedby="msg"><button type="submit">Tell me</button></div>
+    <label class="ok"><input type="checkbox" id="agree"><span>I am 18 or older, and MJ may use my email to send me news. I can withdraw this at any time. <a href="/privacy.html">Privacy notice</a></span></label><p id="msg" role="status"></p></form>
+  <footer><p>© 2026 MJ Beverages (sample company). The brand, its numbers and this website are a demo.</p><ul><li><a href="mailto:hello@mj.example">Contact</a></li><li><a href="/legal.html">Legal notice</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/privacy.html">Privacy notice</a></li></ul></footer>
+</section>
+</main>
+<noscript><p style="padding:2rem">This page needs JavaScript for the 3D cans. The label details are in the <a href="/legal.html">legal notice</a>.</p></noscript>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
